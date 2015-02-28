@@ -9,8 +9,8 @@ If your system is already setup for development with:
 then the [basic installation docs](http://web-platform-compat.readthedocs.org/en/latest/installation.html) might be enough.  These pages are for the rest of us.
 
 ## OS-specific installation notes
-* [Installation on OS X](Installation/OSX)
-* [Installation on Ubuntu](Installation/Ubuntu)
+* [Installation on OS X](Installation on OS X)
+* [Installation on Ubuntu](Installation on Ubuntu)
 
 ## Python, Django, and other Python packages
 Ideally, you should install:
