@@ -13,7 +13,7 @@ Python 2.7 can be installed with ``brew install python``, and Python 3.4 with ``
 
 You'll need to be careful when upgrading between major versions - you'll need to export databases with tools from the old version, install the new tools, then import databases with the new tools.  You may want to ``brew pin postgres`` to avoid unexpected upgrades, or install a slightly older version (``brew tap homebrew/versions; brew install postgres93``).  
 
-[Memcached](http://memcached.org) server and libraries can be installed with ``brew install libmemcached memcached``.
+[Memcached](http://memcached.org) server and libraries can be installed with ``brew install libmemcached memcached``.  If you have trouble install pylibmc, you may need to specify the homebrew folder, such as ``LIBMEMCACHED=/usr/local pip install pylibmc``.
 
 ## Sample installation
 
