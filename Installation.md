@@ -2,7 +2,7 @@
 
 If your system is already setup for development with:
 * [Python](https://www.python.org) 2.7 or 3.4,
-* [Django](https://www.djangoproject.com) 1.7,
+* [Django](https://www.djangoproject.com) 1.8,
 * [PostgreSQL](http://www.postgresql.org) 9.2 or later, and
 * [Memcached](http://memcached.org)
 
@@ -36,7 +36,12 @@ Although the [Django ORM](https://docs.djangoproject.com/en/1.7/topics/db/models
 The beta server at https://browsercompat.herokuapp.com runs against [PostgreSQL](http://www.postgresql.org), version 9.3.3.  This version or later is recommended for local development.
 
 ## Memcached
-[memcached](http://memcached.org/) is an in-memory cache that used to speed up sessions and read-access to the API.  It is fairly easy to run in the development environment as well.  [Django's cache framework](https://docs.djangoproject.com/en/1.7/topics/cache/) is used to provide an abstract cache interface, so an alternate cache engine like [Redis](http://redis.io/) could be substituted, with less side effects than using a different database engine.
+[memcached](http://memcached.org/) is an in-memory cache that used to speed up sessions and read-access to the API.  It is fairly easy to run in the development environment as well.  [Django's cache framework](https://docs.djangoproject.com/en/1.7/topics/cache/) is used to provide an abstract cache interface, so an alternate cache engine like Redis could be substituted, with less side effects than using a different database engine.
+
+## Redis
+[Redis](http://redis.io/) is a newer caching engine, that adds support for richer data structures such as lists and sets.  It can be used as the Django cache, and is also suitable as the broker and results backend for Celery.
 
 ## Celery
-[celery](http://www.celeryproject.org/) is a asynchronous task queue system, which the project uses for long-running tasks and to make web requests more responsive.  In production, we plan to add additional components, such as [RabbitMQ](http://www.rabbitmq.com/), to make celery run tasks asynchronously.  However, we currently run tasks in development and on the beta server in "eager" mode, meaning that tasks run synchronously.  Tasks run in eager mode may behave differently than tasks run in asynchronous mode.  We'll see.
+[celery](http://www.celeryproject.org/) is a asynchronous task queue system, which the project uses for long-running tasks and to make web requests more responsive.  In production, we plan to add additional components, such as [RabbitMQ](http://www.rabbitmq.com/), to make celery run tasks asynchronously. In beta, we run Celery using Redis as the backend broker and result engine.  When running async, operations such as importing an MDN page will return faster, but won't be complete until a few seconds later.
+
+In development, we default to "eager" mode, meaning that tasks run synchronously.  In eager mode, some operations will take longer, and the browser will wait until the operation is complete.
